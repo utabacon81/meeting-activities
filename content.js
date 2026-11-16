@@ -4,7 +4,7 @@
   Sources: wol.jw.org meeting schedule (titles, scripture references and song numbers only).
 */
 window.MEETING_CONTENT = {
-  updated: '2026-11-09',
+  updated: '2026-11-16',
   // Words heard in nearly every meeting. Used on every bingo card and for Count the Word.
   core: ['JEHOVAH', 'JESUS', 'BIBLE', 'SCRIPTURE', 'PRAY', 'LOVE', 'HEART', 'KINGDOM', 'HAPPY'],
   common: ['JEHOVAH', 'JESUS', 'BIBLE', 'GOD', 'KINGDOM', 'LOVE', 'PRAYER', 'SCRIPTURE', 'BROTHERS', 'FATHER', 'PARADISE', 'HEART', 'CHRIST', 'FAITH'],
@@ -13,40 +13,42 @@ window.MEETING_CONTENT = {
   general: ['SONG', 'FAMILY', 'FRIENDS', 'KING', 'PARADISE', 'WORLD', 'CHILD', 'SUN', 'STAR', 'TALK', 'HELP', 'FATHER'],
   meetings: [
     {
-      id: 'mw-2026-11-09', kind: 'midweek', label: 'Midweek', dates: 'Nov 9-15',
-      title: 'Life and Ministry Meeting', reading: 'Jeremiah 51-52', songs: [98, 10, 150],
-      words: ['ZEDEKIAH', 'KING', 'JERUSALEM', 'BABYLON', 'PROMISE', 'TEMPLE', 'FIRE', 'BULL', 'GOLD', 'GIFT', 'DAVID', 'JEWEL', 'BARAK', 'DEBORAH', 'MOUNTAIN'],
-      count: ['ZEDEKIAH', 'BABYLON', 'JERUSALEM', 'BARAK', 'DEBORAH'],
-      goals: { ZEDEKIAH: 3, BABYLON: 3, JERUSALEM: 2, BARAK: 2, DEBORAH: 2 },
+      id: 'mw-2026-11-16', kind: 'midweek', label: 'Midweek', dates: 'Nov 16-22',
+      title: 'Life and Ministry Meeting', reading: 'Lamentations 1-2', songs: [28, 90, 75],
+      words: ['JEREMIAH', 'TEARS', 'PRAY', 'HEART', 'JERUSALEM', 'ISRAEL', 'CLOUD', 'BREAD', 'FIRE', 'SHEEP', 'SHEPHERD', 'VISIT', 'JAEL', 'TENT', 'BRAVE'],
+      count: ['JEREMIAH', 'JAEL', 'JERUSALEM', 'TEARS'],
+      goals: { JEREMIAH: 3, JAEL: 3, JERUSALEM: 2, TEARS: 2 },
       parts: [
-        { section: 'Treasures From God’s Word', title: 'Learn From the Warning Example of Zedekiah', time: '10 min', scriptures: ['Jeremiah 52:1, 2', 'Jeremiah 52:3', 'Jeremiah 52:8-11'],
-          kid: 'King Zedekiah did not keep his promise', words: ['ZEDEKIAH', 'KING', 'JERUSALEM', 'BABYLON', 'PROMISE', 'RIGHT', 'ARMY', 'CHAIN'] },
-        { section: 'Treasures From God’s Word', title: 'Spiritual Gems', time: '10 min', scriptures: ['Jeremiah 51:6, 7, 36'],
-          kid: 'Babylon was like a gold cup', words: ['BABYLON', 'GOLD', 'CUP', 'RUN', 'SEA', 'WATER', 'GEMS', 'LEARN'] },
-        { section: 'Treasures From God’s Word', title: 'Bible Reading', time: '4 min', scriptures: ['Jeremiah 52:6-20'],
-          kid: 'The temple in Jerusalem is burned', words: ['TEMPLE', 'FIRE', 'WALL', 'HOUSE', 'PILLAR', 'BULL', 'GOLD', 'BOWL'] },
-        { section: 'Apply Yourself to the Field Ministry', title: 'Starting a Conversation (demonstrations)', time: '7 min', scriptures: [],
-          kid: 'Talking about the Bible at the door', words: ['DOOR', 'HOUSE', 'SMILE', 'HELLO', 'BIBLE', 'TALK', 'KIND', 'LISTEN'] },
-        { section: 'Apply Yourself to the Field Ministry', title: 'Talk', time: '5 min', scriptures: [],
-          kid: 'God’s Kingdom is a real government', words: ['KINGDOM', 'CROWN', 'JESUS', 'HEAVEN', 'RULE', 'WORLD', 'PARADISE', 'PEACE'] },
-        { section: 'Living as Christians', title: 'Our Donations Glorify God’s Beautiful Name', time: '15 min', scriptures: ['1 Chronicles 29:8-10', 'Psalm 96:8', '1 Chronicles 29:14-16', 'Isaiah 12:5'],
-          kid: 'Giving gifts to praise Jehovah', words: ['GIVE', 'GIFT', 'DAVID', 'JEWEL', 'HAPPY', 'SONG', 'PRAISE', 'VIDEO'] },
+        { section: 'Treasures From God’s Word', title: 'An Understandable Response to a Terrible Loss', time: '10 min', scriptures: ['Lamentations 2:11', 'Lamentations 2:19'],
+          kid: 'Jeremiah cried and prayed for his people', words: ['JEREMIAH', 'SAD', 'TEARS', 'EYE', 'PRAY', 'HEART', 'WATER', 'CHILD'] },
+        { section: 'Treasures From God’s Word', title: 'Spiritual Gems', time: '10 min', scriptures: ['Lamentations 2:1'],
+          kid: 'Israel lost its beauty', words: ['ISRAEL', 'ZION', 'CLOUD', 'HEAVEN', 'EARTH', 'BEAUTY', 'GEMS', 'LEARN'] },
+        { section: 'Treasures From God’s Word', title: 'Bible Reading', time: '4 min', scriptures: ['Lamentations 1:8-18'],
+          kid: 'Jerusalem is sad and crying', words: ['JERUSALEM', 'JUDAH', 'BREAD', 'FIRE', 'NET', 'HAND', 'TEARS', 'TREASURE'] },
+        { section: 'Apply Yourself to the Field Ministry', title: 'Starting a Conversation (demonstrations)', time: '3 min', scriptures: [],
+          kid: 'Talking about the Bible to people we meet', words: ['SMILE', 'HELLO', 'BIBLE', 'TALK', 'KIND', 'LISTEN', 'PERSON', 'QUESTION'] },
+        { section: 'Apply Yourself to the Field Ministry', title: 'Following Up', time: '4 min', scriptures: [],
+          kid: 'Visiting again to study the Bible', words: ['CART', 'BIBLE', 'STUDY', 'VISIT', 'FRIEND', 'LEARN', 'TEACH', 'BOOK'] },
+        { section: 'Apply Yourself to the Field Ministry', title: 'What Would You Say?', time: '5 min', scriptures: [],
+          kid: 'What to say at the door', words: ['DOOR', 'HOUSE', 'HELLO', 'ANSWER', 'QUESTION', 'BIBLE', 'LISTEN', 'KIND'] },
+        { section: 'Living as Christians', title: 'Do Not Forget Our Inactive Brothers and Sisters', time: '15 min', scriptures: ['Galatians 6:10', '1 Peter 5:2'],
+          kid: 'Visiting friends who stopped coming', words: ['BROTHERS', 'SISTERS', 'SHEEP', 'SHEPHERD', 'VISIT', 'LOVE', 'HELP', 'GOOD'] },
         { section: 'Living as Christians', title: 'Congregation Bible Study', time: '30 min', scriptures: [],
-          kid: 'Brave Barak and Deborah trust Jehovah', words: ['BARAK', 'DEBORAH', 'MOUNTAIN', 'CHARIOT', 'STORM', 'RIVER', 'STAR', 'BRAVE'] }
+          kid: 'Brave Jael helps God’s people', words: ['JAEL', 'TENT', 'MILK', 'BRAVE', 'BARAK', 'DEBORAH', 'ARMY', 'BLESSED'] }
       ]
     },
     {
-      id: 'we-2026-11-15', kind: 'weekend', label: 'Weekend', dates: 'Nov 14-15',
-      title: 'Public Talk and Watchtower Study', reading: '', songs: [36, 88],
-      words: ['OBEY', 'HEART', 'LISTEN', 'SOLOMON', 'MOSES', 'EGYPT', 'SEA', 'KING', 'HUMBLE', 'JEHOSHAPHAT', 'BIBLE', 'PARADISE', 'PEACE', 'FAMILY'],
-      count: ['OBEY', 'JEHOSHAPHAT', 'SOLOMON', 'MOSES'],
-      goals: { OBEY: 4, JEHOSHAPHAT: 3, SOLOMON: 2, MOSES: 2 },
+      id: 'we-2026-11-22', kind: 'weekend', label: 'Weekend', dates: 'Nov 21-22',
+      title: 'Public Talk and Watchtower Study', reading: '', songs: [84, 57],
+      words: ['LANGUAGE', 'NATIONS', 'ZECHARIAH', 'BABEL', 'TOWER', 'WORLD', 'NAME', 'TEN', 'BIBLE', 'KINGDOM', 'PARADISE', 'PEACE', 'FAMILY', 'LISTEN'],
+      count: ['LANGUAGE', 'NATIONS', 'ZECHARIAH', 'NAME', 'BABEL'],
+      goals: { LANGUAGE: 4, NATIONS: 3, ZECHARIAH: 2, NAME: 2, BABEL: 1 },
       parts: [
         { section: 'Public Talk', title: 'Public Bible Talk', time: '30 min', scriptures: [],
           kid: 'Listen to the speaker', words: ['BIBLE', 'KINGDOM', 'PARADISE', 'WORLD', 'FAMILY', 'LISTEN', 'FUTURE', 'PEACE'] },
-        { section: 'Watchtower Study', title: 'How to Develop “an Obedient Heart”', time: '60 min', scriptures: ['1 Kings 3:9'],
-          kid: 'Listen to Jehovah and obey him', words: ['OBEY', 'HEART', 'LISTEN', 'SOLOMON', 'MOSES', 'EGYPT', 'KING', 'HUMBLE'],
-          points: ['First Obedient and Then Rebellious', 'Learn From the Israelites’ Warning Example', 'Imitate King Jehoshaphat’s Obedience', 'How Would You Answer?'] }
+        { section: 'Watchtower Study', title: 'Sharing the Good News in “All the Languages of the Nations”', time: '60 min', scriptures: ['Zechariah 8:23'],
+          kid: 'Telling people everywhere about Jehovah in their language', words: ['LANGUAGE', 'NATIONS', 'TEN', 'ZECHARIAH', 'BABEL', 'TOWER', 'WORLD', 'NAME'],
+          points: ['Reaching “Ten Men Out of All the Languages”', '“Your People Will Offer Themselves Willingly”', 'A Modern-Day Miracle', 'Making Jehovah’s Name Known Among the Nations', 'How Would You Answer?'] }
       ]
     },
     {
