@@ -12,4 +12,5 @@ Everything that changes week to week is in `content.js`: the midweek and weekend
 
 - `index.html`: the app (all games)
 - `core.js`: shared pictures and the meeting selector
+- `security.js`: the Security Training game (four security cameras around a Kingdom Hall; tap the threats). Self-contained, does not use the weekly content
 - `content.js`: this week's meetings and words
