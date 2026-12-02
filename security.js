@@ -864,8 +864,8 @@
 #game-security header { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }
 #game-security h1 { margin: 0; font-weight: 700; font-size: clamp(20px, 4.6vw, 28px); margin-right: auto; }
 #game-security .score { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--muted); font-size: 16px; }
-#game-security .pips { display: flex; gap: 3px; }
-#game-security .pips svg { width: 24px; height: 24px; color: var(--edge); }
+#game-security .pips { display: flex; gap: 2px; }
+#game-security .pips svg { width: 20px; height: 20px; color: var(--edge); }
 #game-security .pips svg.on { color: var(--win); animation: st-pop .4s cubic-bezier(.3,1.6,.5,1); }
 #game-security .clock { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; font-size: 16px; color: var(--muted); min-width: 4ch; text-align: right; }
 #game-security .btn2 { border: 0; border-radius: 999px; background: var(--bar); color: var(--ink); font-family: var(--display); font-weight: 600; font-size: 15px; min-height: 40px; padding: 0 16px; cursor: pointer; }
@@ -909,7 +909,7 @@
 @keyframes st-fall { to { transform: translateY(110vh) rotate(360deg); } }
 @keyframes st-pop { from { transform: scale(.3); } to { transform: scale(1); } }
 @media (max-height: 560px) { #game-security .over svg.badge { display: none; } #game-security .over > div { padding: 12px 16px; gap: 6px; } #game-security .over h2 { font-size: 24px; } #game-security .over p { font-size: 14.5px; line-height: 1.35; } #game-security .over ul { font-size: 14px; grid-template-columns: repeat(2, 1fr); } #game-security .go { min-height: 44px; padding: 10px 24px; font-size: 18px; } #game-security footer { display: none; } #game-security .log { min-height: 0; padding: 3px 10px; } #game-security .log div + div { display: none; } #game-security h1 { font-size: 20px; } #game-security .btn2 { min-height: 34px; } #game-security main { padding: 5px; } }
-@media (max-width: 560px) { #game-security .log { font-size: 12.5px; } #game-security .pips svg { width: 20px; height: 20px; } #game-security .score span#st-count { display: none; } }
+@media (max-width: 560px) { #game-security .log { font-size: 12.5px; } #game-security .pips svg { width: 15px; height: 15px; } #game-security .score span#st-count { display: none; } }
 @media (prefers-reduced-motion: reduce) { #game-security .stars { display: none; } #game-security .pips svg.on { animation: none; } }`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -918,8 +918,8 @@
   const ZOOM_OUT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6M20 10h-6V4M10 14l-7 7M14 10l7-7"/></svg>';
 
   // ---------- game state ----------
-  const GOAL = 5, KEY = 'security-training-v1';
-  let saved = { best: 0, shifts: 0, hints: true };
+  const GOAL = 10, KEY = 'security-training-v1';
+  let saved = { bestTen: 0, shiftsTen: 0, hints: true };
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') saved = Object.assign(saved, s); } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
   const G = { running: false, paused: false, T: 0, score: 0, caught: [], missed: 0, wrong: 0, threat: null, threatNext: 0, lastCam: -1, lastFn: null, focus: -1, done: false };
@@ -1164,7 +1164,7 @@
     const now = performance.now() / 1000;
     if (a.threat && G.threat && G.threat.acts.includes(a)) {
       G.threat.caught = true; G.threat.acts.forEach(x => { x.caught = true; cam.marks.push({ a: x, t: now, ok: false }); });
-      G.score++; G.caught.push(G.threat.label); G.threatNext = G.T + rnd(15, 24);
+      G.score++; G.caught.push(G.threat.label); G.threatNext = G.T + rnd(11, 18);
       log(`CAM 0${cam.k + 1}: Threat caught! ${cap(G.threat.label)}.`, 'threat');
       paintScore();
       if (G.score >= GOAL) { G.done = true; setTimeout(finish, 1600); }
@@ -1201,7 +1201,7 @@
   // ---------- running ----------
   function startShift() {
     makeTextures(); if (!VIG) makeEffects();
-    Object.assign(G, { running: true, paused: false, T: 0, score: 0, caught: [], missed: 0, wrong: 0, threat: null, threatNext: rnd(6, 9), lastCam: -1, lastFn: null, lastKind: '', done: false });
+    Object.assign(G, { running: true, paused: false, T: 0, score: 0, caught: [], missed: 0, wrong: 0, threat: null, threatNext: rnd(5, 7), lastCam: -1, lastFn: null, lastKind: '', done: false });
     CAMS.forEach(cam => { cam.laySeed = (Math.random() * 1e9) | 0; cam.actors = []; cam.marks = []; });
     $('intro').hidden = true; $('done').hidden = true; $('paused').hidden = true; $('pause').textContent = 'Pause';
     layout();
@@ -1212,10 +1212,10 @@
   }
   function finish() {
     G.running = false;
-    const t = G.T; saved.shifts++; const isBest = !saved.best || t < saved.best; if (isBest) saved.best = t; save();
+    const t = G.T; saved.shiftsTen++; const isBest = !saved.bestTen || t < saved.bestTen; if (isBest) saved.bestTen = t; save();
     $('doneText').textContent = `You caught ${GOAL} threats in ${fmt(t)}. The congregation is safe!`;
     $('doneList').innerHTML = ''; G.caught.forEach(s => { const li = document.createElement('li'); li.textContent = cap(s); $('doneList').appendChild(li); });
-    $('doneBest').textContent = isBest && saved.shifts > 1 ? 'That is your fastest shift yet!' : saved.best ? `Fastest shift: ${fmt(saved.best)}` : '';
+    $('doneBest').textContent = isBest && saved.shiftsTen > 1 ? 'That is your fastest shift yet!' : saved.bestTen ? `Fastest shift: ${fmt(saved.bestTen)}` : '';
     $('done').hidden = false; $('again').focus();
     const box = $('stars'); for (let i = 0; i < 26; i++) { const s = document.createElement('i'); s.style.left = Math.random() * 100 + 'vw'; s.style.animationDuration = (1.6 + Math.random() * 1.6) + 's'; s.style.animationDelay = Math.random() * .5 + 's'; box.appendChild(s); setTimeout(() => s.remove(), 4000); }
   }
@@ -1238,7 +1238,7 @@
     }
     if (live) {
       if (G.threat && G.threat.acts.every(a => a.dead)) {
-        if (!G.threat.caught) { G.missed++; log(`CAM 0${G.threat.cam.k + 1}: Something suspicious just left. Keep watching!`, 'miss'); G.threatNext = G.T + rnd(5, 8); }
+        if (!G.threat.caught) { G.missed++; log(`CAM 0${G.threat.cam.k + 1}: Something suspicious just left. Keep watching!`, 'miss'); G.threatNext = G.T + rnd(4, 6); }
         G.threat = null;
       }
       if (G.threat && !G.threat.caught) {
@@ -1273,7 +1273,7 @@
     btn.addEventListener('keyup', e => { if (e.key === 'Enter' || e.key === ' ') stop(); });
     btn.addEventListener('contextmenu', e => e.preventDefault());
   })($('newBtn'), startShift);
-  if (saved.best) $('bestIntro').textContent = `Fastest shift so far: ${fmt(saved.best)}`;
+  if (saved.bestTen) $('bestIntro').textContent = `Fastest shift so far: ${fmt(saved.bestTen)}`;
   paintScore();
 
   // draw the quiet cameras behind the start screen too, so the page never looks empty
