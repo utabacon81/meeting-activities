@@ -197,7 +197,7 @@
     if (type === 'mail') { p.top = '#9cb8d6'; p.tt = 'shirt'; p.sleeve = 'short'; p.bot = '#24314a'; p.bt = 'shorts'; p.item = 'satchel'; p.hs = 'cap'; p.cap = '#24314a'; }
     if (type === 'delivery') { p.top = '#5a4632'; p.tt = 'shirt'; p.sleeve = 'short'; p.bot = '#4a3a2a'; p.item = 'box'; p.hs = 'cap'; p.cap = '#4a3a2a'; }
     if (type === 'worker') { p.top = '#4f7a44'; p.tt = 'tee'; p.sleeve = 'short'; p.bot = pick(JEANS); p.hs = 'cap'; p.cap = '#c9c2b0'; p.item = 'mower'; p.shoes = '#5a4632'; }
-    if (type === 'thug') { p.top = pick(['#1c1d20', '#26282c', '#2d2a28', '#2a2f26']); p.tt = 'hoodie'; p.bot = '#17181a'; p.shoes = '#101010'; p.mask = true; p.hs = 'hood'; p.gloves = true; }
+    if (type === 'thug') { p.h = rnd(1.06, 1.14); p.top = pick(['#1c1d20', '#26282c', '#2d2a28', '#2a2f26']); p.tt = 'hoodie'; p.bot = '#17181a'; p.shoes = '#101010'; p.mask = true; p.hs = 'hood'; p.gloves = true; }
     return p;
   }
   function limb(c, pts, w, col) { c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]); c.lineWidth = w; c.strokeStyle = col; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke(); }
@@ -849,11 +849,10 @@
     ],
     threats: [
       [3, cam => { const from = chance(.5) ? -1 : 1; return animal(cam, 'bear', [[edgeX(cam, 30, from, 2), 30], [2.5 - from * .5, 18.3, 5], [edgeX(cam, 26, -from, 2), 26]], { speed: 1.2, label: 'a bear in the yard' }); }],
-      [2, cam => { const from = chance(.5) ? -1 : 1; return animal(cam, 'cougar', [[edgeX(cam, 37, from, 2), 37], [rnd(-3, 3), 36.5, 4], [edgeX(cam, 33, -from, 2), 33]], { speed: 1.0, label: 'a mountain lion by the fence' }); }],
+      [2, cam => { const from = chance(.5) ? -1 : 1; return animal(cam, 'cougar', [[edgeX(cam, 30, from, 2), 30], [rnd(-2, 4), 26, 4.5], [edgeX(cam, 22, -from, 2), 22]], { speed: 1.0, label: 'a mountain lion in the yard' }); }],
       [2, cam => { const to = chance(.5) ? -1 : 1, X0 = rnd(-6, 2); return [0, 1].map(k => animal(cam, 'wolf', [[X0 + k * 1.2, 40.6 + k], [X0 + 3 + k * 1.3, 27 + k * 1.2, 2.5], [edgeX(cam, 22, to, 2 + k * 1.5), 22 + k]], { fadeIn: true, speed: 1.5, label: 'wolves in the yard' })); }],
       [2, cam => people(cam, 'thug', [[3.5, 40.3], [2, 25, 3], [-.5, 13, 3.5], [edgeX(cam, 16, -1, 1), 16]], { fadeIn: true, speed: 1.0, label: 'a masked person climbing over the fence' })],
-      [1.5, cam => { const from = chance(.5) ? -1 : 1; return animal(cam, 'snake', [[edgeX(cam, 11, from, 1), 11], [rnd(-1, 1), 10.9, 5], [edgeX(cam, 11, -from, 1), 11]], { speed: .7, stride: 2, label: 'a rattlesnake on the patio' }); }],
-      [1.2, cam => { const from = chance(.5) ? -1 : 1; return vehicle(cam, 'van', [[edgeX(cam, 84, from, 3), 84], [rnd(-6, 6), 83.2, 8], [edgeX(cam, 84, -from, 3), 84]], { color: '#18191b', driverMask: true, dents: [[-1.5, -1.3], [.2, -1.0]], plate: false, speed: 6, label: 'a dark van stopped on the road' }); }]
+      [1.5, cam => { const from = chance(.5) ? -1 : 1; return animal(cam, 'snake', [[edgeX(cam, 11, from, 1), 11], [rnd(-1, 1), 10.9, 5], [edgeX(cam, 11, -from, 1), 11]], { speed: .7, stride: 2, label: 'a rattlesnake on the patio' }); }]
     ]
   });
 
@@ -884,6 +883,8 @@
 #game-security .log div:first-child { color: var(--ink); }
 #game-security .log .threat { color: var(--win); font-weight: 700; }
 #game-security .log .miss { color: var(--next); }
+#game-security .log .alert { color: #b7770e; font-weight: 700; }
+#game-security .btn2[aria-pressed="true"] { background: #ffd27a; color: #3a2a00; }
 #game-security footer { display: flex; justify-content: center; }
 #game-security .hold { position: relative; overflow: hidden; border: 0; border-radius: 999px; background: var(--bar); color: var(--muted); font-family: var(--display); font-weight: 600; font-size: 16px; padding: 0 18px; min-height: 44px; cursor: pointer; touch-action: none; }
 #game-security .hold .fill { position: absolute; inset: 0; background: var(--sel); transform-origin: left; transform: scaleX(0); opacity: .55; }
@@ -918,7 +919,7 @@
 
   // ---------- game state ----------
   const GOAL = 5, KEY = 'security-training-v1';
-  let saved = { best: 0, shifts: 0 };
+  let saved = { best: 0, shifts: 0, hints: true };
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') saved = Object.assign(saved, s); } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
   const G = { running: false, paused: false, T: 0, score: 0, caught: [], missed: 0, wrong: 0, threat: null, threatNext: 0, lastCam: -1, lastFn: null, focus: -1, done: false };
@@ -1018,7 +1019,7 @@
     }
     if (!acts.length) { G.threatNext = G.T + 2; return; }
     acts.forEach(a => { a.threat = true; cam.actors.push(a); });
-    G.threat = { cam, acts, label: acts[0].label, caught: false };
+    G.threat = { cam, acts, label: acts[0].label, caught: false, vis: 0, alerted: false };
     G.lastCam = cam.k; G.lastFn = fn; G.lastKind = kindOf(acts[0].label);
   }
 
@@ -1067,6 +1068,24 @@
       d.fillStyle = '#fff'; d.textAlign = 'left'; d.fillText(lab, x0 + fs * .3, ly + fs * .15);
       d.globalAlpha = 1;
     }
+    // hints: an amber MOTION alert on the camera, then a pulsing ring around the threat if it goes unnoticed
+    const T0 = G.threat;
+    if (saved.hints && G.running && T0 && T0.cam === cam && !T0.caught && T0.vis > .8) {
+      const pulse = .5 + .5 * Math.sin(now * 6);
+      d.strokeStyle = `rgba(255,176,32,${.55 + .45 * pulse})`; d.lineWidth = Math.max(3.5 * px, 5 * k); d.strokeRect(d.lineWidth / 2, d.lineWidth / 2, dw - d.lineWidth, dh - d.lineWidth);
+      if ((now % 1) < .65) {
+        const lab = 'MOTION', tw = d.measureText(lab).width, bx = dw / 2 - tw / 2 - fs * .9, by = m;
+        d.fillStyle = 'rgba(255,176,32,.92)'; d.fillRect(bx, by, tw + fs * 1.8, fs * 1.35);
+        d.fillStyle = '#2a1a00'; d.textAlign = 'left'; d.fillText(lab, bx + fs * 1.3, by + fs * .17);
+        d.beginPath(); d.moveTo(bx + fs * .65, by + fs * .2); d.lineTo(bx + fs * 1.05, by + fs * 1.12); d.lineTo(bx + fs * .25, by + fs * 1.12); d.closePath(); d.fill();
+      }
+      const a = T0.acts.find(x => !x.dead && x.bb);
+      if (a && T0.vis > 10) {
+        const b = a.bb, cx = (b[0] + b[2]) / 2 * sc, cy = (b[1] + b[3]) / 2 * sc, r = Math.max((b[2] - b[0]) * sc, (b[3] - b[1]) * sc) * .75 + 10 * px;
+        d.strokeStyle = `rgba(255,176,32,${.5 + .5 * pulse})`; d.lineWidth = Math.max(2.5 * px, 3.5 * k);
+        d.beginPath(); d.arc(cx, cy, r * (1 + .12 * pulse), 0, 7); d.stroke();
+      }
+    }
     if (cam.k === G.flash && now < G.flashT) { d.strokeStyle = 'rgba(255,59,48,.9)'; d.lineWidth = 6 * k; d.strokeRect(0, 0, dw, dh); }
   }
 
@@ -1077,6 +1096,7 @@
     <h1>Security Training</h1>
     <div class="score" aria-live="polite"><span class="pips" id="st-pips"></span><span id="st-count">0 of ${GOAL} threats</span></div>
     <div class="clock" id="st-clock" aria-label="Shift time">0:00</div>
+    <button type="button" class="btn2" id="st-hints" aria-pressed="true">Hints on</button>
     <button type="button" class="btn2" id="st-pause">Pause</button>
   </header>
   <main id="st-main">
@@ -1144,7 +1164,7 @@
     const now = performance.now() / 1000;
     if (a.threat && G.threat && G.threat.acts.includes(a)) {
       G.threat.caught = true; G.threat.acts.forEach(x => { x.caught = true; cam.marks.push({ a: x, t: now, ok: false }); });
-      G.score++; G.caught.push(G.threat.label); G.threatNext = G.T + rnd(24, 36);
+      G.score++; G.caught.push(G.threat.label); G.threatNext = G.T + rnd(15, 24);
       log(`CAM 0${cam.k + 1}: Threat caught! ${cap(G.threat.label)}.`, 'threat');
       paintScore();
       if (G.score >= GOAL) { G.done = true; setTimeout(finish, 1600); }
@@ -1181,7 +1201,7 @@
   // ---------- running ----------
   function startShift() {
     makeTextures(); if (!VIG) makeEffects();
-    Object.assign(G, { running: true, paused: false, T: 0, score: 0, caught: [], missed: 0, wrong: 0, threat: null, threatNext: rnd(9, 14), lastCam: -1, lastFn: null, lastKind: '', done: false });
+    Object.assign(G, { running: true, paused: false, T: 0, score: 0, caught: [], missed: 0, wrong: 0, threat: null, threatNext: rnd(6, 9), lastCam: -1, lastFn: null, lastKind: '', done: false });
     CAMS.forEach(cam => { cam.laySeed = (Math.random() * 1e9) | 0; cam.actors = []; cam.marks = []; });
     $('intro').hidden = true; $('done').hidden = true; $('paused').hidden = true; $('pause').textContent = 'Pause';
     layout();
@@ -1218,8 +1238,15 @@
     }
     if (live) {
       if (G.threat && G.threat.acts.every(a => a.dead)) {
-        if (!G.threat.caught) { G.missed++; log(`CAM 0${G.threat.cam.k + 1}: Something suspicious just left. Keep watching!`, 'miss'); G.threatNext = G.T + rnd(8, 13); }
+        if (!G.threat.caught) { G.missed++; log(`CAM 0${G.threat.cam.k + 1}: Something suspicious just left. Keep watching!`, 'miss'); G.threatNext = G.T + rnd(5, 8); }
         G.threat = null;
+      }
+      if (G.threat && !G.threat.caught) {
+        const a = G.threat.acts.find(x => !x.dead);
+        if (a && a.bb && a.bb[2] > 15 && a.bb[0] < VW - 15 && a.alpha > .5) {
+          G.threat.vis += dt;
+          if (saved.hints && !G.threat.alerted && G.threat.vis > .8) { G.threat.alerted = true; log(`CAM 0${G.threat.cam.k + 1}: Motion alert! Check camera ${G.threat.cam.k + 1}.`, 'alert'); }
+        }
       }
       if (!G.threat && !G.done && G.T >= G.threatNext) spawnThreat();
     }
@@ -1228,6 +1255,9 @@
     for (const cam of CAMS) renderCam(cam, now);
   }
   function setPause(p) { if (!G.running) return; G.paused = p; $('paused').hidden = !p; $('pause').textContent = p ? 'Resume' : 'Pause'; }
+  function paintHints() { $('hints').textContent = saved.hints ? 'Hints on' : 'Hints off'; $('hints').setAttribute('aria-pressed', saved.hints ? 'true' : 'false'); }
+  $('hints').addEventListener('click', () => { saved.hints = !saved.hints; save(); paintHints(); });
+  paintHints();
   $('pause').addEventListener('click', () => setPause(!G.paused));
   $('resume').addEventListener('click', () => setPause(false));
   $('start').addEventListener('click', startShift);
