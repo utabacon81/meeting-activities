@@ -4,7 +4,7 @@ import fs from 'node:fs';
 
 const BASE = 'https://wol.jw.org';
 const ALLOW = /^\/en\/wol\/(d|pc)\/r1\/lp-e\/[^"'#?\s]+/;
-const MAX = 150;
+const MAX = 220;
 
 function comingMonday(arg) {
   if (arg) return new Date(arg + 'T00:00:00Z');
@@ -57,7 +57,8 @@ while (queue.length && index.length < MAX) {
   fs.writeFileSync(`${out}/${file}`, html);
   const title = ((html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '').trim();
   index.push({ url, file, depth, from, title });
-  if (depth < 2) {
+  // follow links from the week page, its articles, and one more level from reference pages (study material -> its research references)
+  if (depth < 2 || (depth === 2 && url.includes('/wol/pc/'))) {
     for (const m of html.matchAll(/href="([^"]+)"/g)) {
       let h = m[1].replace(/&amp;/g, '&');
       if (h.startsWith(BASE)) h = h.slice(BASE.length);

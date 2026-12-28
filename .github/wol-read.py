@@ -26,6 +26,8 @@ class T(HTMLParser):
         if tag in self.SKIP: self.skip += 1
         if tag in self.BLOCK: self.o.append('\n')
         if tag in ('h1', 'h2', 'h3'): self.o.append('#' * int(tag[1]) + ' ')
+        i = dict(a).get('id') or ''
+        if tag in ('h1', 'h2', 'h3', 'p') and re.match(r'p\d+$', i): self.o.append('{#' + i + '} ')
         if tag == 'a':
             self.href = dict(a).get('href'); self.o.append('[')
     def handle_endtag(self, tag):
