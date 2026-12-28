@@ -1,0 +1,44 @@
+name: Fetch meeting pages
+# Fetches the coming week's wol.jw.org meeting pages so the Sunday update never has to fetch them itself.
+# The pages are encrypted (this repo is public) and stored on the wol-data branch. If this fails, GitHub emails the repo owner.
+on:
+  schedule:
+    - cron: '17 15 * * 6'   # Saturday ~10-11am Eastern
+    - cron: '17 19 * * 0'   # Sunday ~2-3pm Eastern (refresh before the evening update)
+  workflow_dispatch:
+    inputs:
+      monday:
+        description: 'Monday of the week (YYYY-MM-DD); blank = coming Monday'
+        required: false
+  push:
+    branches: [main]
+    paths: ['.github/workflows/wol-fetch.yml', '.github/wol-fetch.mjs']
+permissions:
+  contents: write
+concurrency: wol-fetch
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch pages
+        run: node .github/wol-fetch.mjs "${{ github.event.inputs.monday }}"
+      - name: Encrypt and save to wol-data branch
+        run: |
+          set -e
+          MON=$(ls wol-out)
+          tar czf bundle.tgz -C wol-out "$MON"
+          openssl rand -hex 32 > k.txt
+          openssl enc -aes-256-cbc -pbkdf2 -salt -pass file:k.txt -in bundle.tgz -out bundle.tgz.enc
+          openssl pkeyutl -encrypt -pubin -inkey .github/wol-pubkey.pem -pkeyopt rsa_padding_mode:oaep -in k.txt -out bundle.key.enc
+          mkdir pub && mv bundle.tgz.enc bundle.key.enc pub/
+          echo "{\"monday\":\"$MON\",\"fetched\":\"$(date -u +%FT%TZ)\"}" > pub/week.json
+          cd pub
+          git init -q -b wol-data
+          git config user.name "github-actions" && git config user.email "github-actions@users.noreply.github.com"
+          git add . && git commit -q -m "Meeting pages for week of $MON"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" wol-data
+          echo "Saved week of $MON to wol-data"
